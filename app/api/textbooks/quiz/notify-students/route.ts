@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getTransporter } from "@/lib/mailService";
+import { getTextbookTransporter } from "@/lib/mailService";
 
 export async function POST(request: Request) {
   try {
@@ -10,13 +10,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing required fields: quizCode, students" }, { status: 400 });
     }
 
-    const from = process.env.SMTP_FROM || process.env.SMTP_USER || "noreply@lurnexa.in";
+    const from = process.env.TEXTBOOK_SMTP_FROM || process.env.TEXTBOOK_SMTP_USER || process.env.SMTP_FROM || process.env.SMTP_USER || "noreply@lurnexa.in";
     const host = request.headers.get("host") || "localhost:3000";
     const proto = request.headers.get("x-forwarded-proto") || "http";
     const origin = `${proto}://${host}`;
     const loginLink = `${origin}/textbooks/portal/login`;
 
-    const transporter = getTransporter();
+    const transporter = getTextbookTransporter();
     const formattedStart = new Date(startTime).toLocaleString();
     const formattedEnd = new Date(endTime).toLocaleString();
 
