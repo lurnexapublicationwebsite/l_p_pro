@@ -1,34 +1,62 @@
 import nodemailer from "nodemailer";
 import twilio from "twilio";
 
-// Configure Nodemailer SMTP transporter
-const getTransporter = () => {
-  const host = process.env.SMTP_HOST;
-  const port = parseInt(process.env.SMTP_PORT || "587", 10);
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-
-  if (!host || !user || !pass) {
-    return null;
-  }
-
-  return nodemailer.createTransport({
-    host,
-    port,
-    secure: port === 465,
-    auth: { user, pass },
-  });
+type SmtpAccount = {
+  label: string;
+  host: string;
+  port: number;
+  user: string;
+  pass: string;
+  from: string;
 };
+
+// OTP mail goes out from the textbook mailbox (TEXTBOOK_SMTP_*), falling back to the
+// generic SMTP_* account. Both are tried in order, so one bad app password doesn't
+// block sign-up/login.
+const getSmtpAccounts = (): SmtpAccount[] => {
+  const accounts: SmtpAccount[] = [];
+  for (const [label, prefix] of [["textbook", "TEXTBOOK_"], ["default", ""]] as const) {
+    const host = process.env[`${prefix}SMTP_HOST`] || process.env.SMTP_HOST;
+    const port = parseInt(process.env[`${prefix}SMTP_PORT`] || process.env.SMTP_PORT || "587", 10);
+    const user = process.env[`${prefix}SMTP_USER`];
+    const pass = process.env[`${prefix}SMTP_PASS`];
+    if (!host || !user || !pass) continue;
+    if (accounts.some((a) => a.user === user && a.host === host)) continue;
+    const from = process.env[`${prefix}SMTP_FROM`] || user;
+    accounts.push({ label, host, port, user, pass, from });
+  }
+  return accounts;
+};
+
+const createTransport = (a: SmtpAccount) =>
+  nodemailer.createTransport({
+    host: a.host,
+    port: a.port,
+    secure: a.port === 465,
+    auth: { user: a.user, pass: a.pass },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  });
 
 // Send real OTP email via Nodemailer
 export async function sendOtpEmail(email: string, otp: string): Promise<boolean> {
-  const transporter = getTransporter();
-  const from = process.env.SMTP_FROM || process.env.SMTP_USER || "noreply@lurnexa.in";
+  const accounts = getSmtpAccounts();
 
-  if (!transporter) {
+  if (accounts.length === 0) {
     console.warn(`[OTP FALLBACK LOG] Nodemailer not configured. Email OTP code for ${email} is: ${otp}`);
     return true; // Return true to allow demo/testing without credentials
   }
+
+  for (const account of accounts) {
+    if (await sendOtpEmailVia(account, email, otp)) return true;
+  }
+  return false;
+}
+
+async function sendOtpEmailVia(account: SmtpAccount, email: string, otp: string): Promise<boolean> {
+  const transporter = createTransport(account);
+  const from = account.from;
 
   try {
     await transporter.sendMail({
@@ -76,9 +104,7 @@ export async function sendOtpEmail(email: string, otp: string): Promise<boolean>
     });
     return true;
   } catch (err) {
-    console.error("❌ Error sending OTP email via Nodemailer:", err);
-    // Fallback to log in case of SMTP server error during testing
-    console.warn(`[OTP FALLBACK LOG] Failed to send email. Code for ${email} is: ${otp}`);
+    console.error(`❌ Error sending OTP email via ${account.label} SMTP account (${account.user}):`, err);
     return false;
   }
 }
