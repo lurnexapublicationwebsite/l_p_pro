@@ -37,6 +37,8 @@ const EXCLUDED_ROUTES = new Set([
   '/quotation/admin/settings',
   '/quotation/login',
   '/quotation/success',
+  // Unlisted book-chapter DOI landing page — reachable by direct URL only.
+  '/bookchapter',
 ]);
 
 // Routes already excluded by folder-name skip in walk()
@@ -75,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // ── All public images for comprehensive discovery ──
   const allPublicImages = scanImages(publicDir, baseUrl).filter(
-    (img) => !img.includes('/media/') && !img.includes('/portal_textbooks/')
+    (img) => !img.includes('/media/') && !img.includes('/portal_textbooks/') && !img.includes('/bookchapters/')
   );
 
   // ── 1. Dynamic static route discovery from app folder ──
