@@ -104,6 +104,15 @@ const getSoftCopyPrice = (plan: string, bookId?: string): number => {
   if (bookId === "13") {
     return 299;
   }
+  if (bookId === "14") {
+    return 249;
+  }
+  if (bookId === "15") {
+    return 229;
+  }
+  if (bookId === "16") {
+    return 349;
+  }
   if (bookId === "6") {
     if (plan === "caselet") return 60;
     if (plan === "book_caselet") return 295;
@@ -281,6 +290,51 @@ const PUBLISHED_BOOKS: TextbookDetails[] = [
     coverColor: "from-indigo-600 to-slate-950",
     pdfFileName: "data-analytics.pdf",
     coverImg: "/portal_coverpages/data_analytics.jpeg"
+  },
+  {
+    id: "14",
+    title: "Parallel and Distributed Computing",
+    code: "PD",
+    description: "This textbook provides a comprehensive and practical introduction to parallel and distributed computing, covering parallel architectures, memory coherence, algorithm design, distributed system models, consistency and consensus, modern programming frameworks (POSIX Threads, OpenMP, CUDA, MPI, Apache Hadoop, Apache Spark), Linux PC cluster engineering, and parallel computing for Artificial Intelligence.",
+    price: 499,
+    digitalPrice: 249,
+    authors: "Dr. Sunil Babu Melingi",
+    pages: 255,
+    isbn: "978-81-180403-6-1",
+    isbnDigital: "N/A",
+    coverColor: "from-rose-700 to-slate-950",
+    pdfFileName: "pdc.pdf",
+    coverImg: "/portal_coverpages/pdc.jpeg"
+  },
+  {
+    id: "15",
+    title: "Fundamental of Power BI",
+    code: "PB",
+    description: "This practical textbook provides a step-by-step guide to Microsoft Power BI, covering installation, importing diverse data sources (Excel, CSV, TXT, PDF, XML, JSON, Web, OData, SQL), data bonding and modelling, DAX fundamentals, Power Query data cleaning and combining, advanced visualizations, and interactive business dashboard creation.",
+    price: 459,
+    digitalPrice: 229,
+    authors: "Dr. P. Guru Prasad, Dr. Krishna Babu Sambaru, Manikanta Brahma Teja Juthuga",
+    pages: 174,
+    isbn: "978-81-180403-7-8",
+    isbnDigital: "N/A",
+    coverColor: "from-amber-500 to-teal-950",
+    pdfFileName: "fpb.pdf",
+    coverImg: "/portal_coverpages/fpb.jpeg"
+  },
+  {
+    id: "16",
+    title: "Prompt Engineering for PhD Research",
+    code: "PE",
+    description: "This practical guide bridges traditional doctoral research methodology with modern AI-assisted scholarship. It equips PhD scholars, postgraduate researchers, and supervisors with systematic prompt engineering frameworks for literature discovery, gap identification, research design, statistical and qualitative data analysis, thesis and journal paper writing, peer-review simulation, and ethical, hallucination-resistant AI workflows.",
+    price: 699,
+    digitalPrice: 349,
+    authors: "Dr. J. Somasekar, Dr. Doris Ifeoma Ogueri, Dr. Thachakorn Komol, Dr. Chibueze Callistus Duru",
+    pages: 197,
+    isbn: "978-81-180403-8-5",
+    isbnDigital: "N/A",
+    coverColor: "from-emerald-600 to-teal-950",
+    pdfFileName: "pe.pdf",
+    coverImg: "/portal_coverpages/pe.jpeg"
   }
 ];
 
@@ -528,6 +582,11 @@ function CheckoutContent() {
           if (selected.id === "8") coverImg = "/portal_coverpages/python_programming.jpeg";
           if (selected.id === "9") coverImg = "/portal_coverpages/nosql.jpeg";
           if (selected.id === "4") coverImg = "/portal_coverpages/entrepreneurship.jpeg";
+          if (selected.id === "12") coverImg = "/portal_coverpages/CPROGRAMMING.jpeg";
+          if (selected.id === "13") coverImg = "/portal_coverpages/data_analytics.jpeg";
+          if (selected.id === "14") coverImg = "/portal_coverpages/pdc.jpeg";
+          if (selected.id === "15") coverImg = "/portal_coverpages/fpb.jpeg";
+          if (selected.id === "16") coverImg = "/portal_coverpages/pe.jpeg";
         }
 
         const formatFromUrl = searchParams.get("format");

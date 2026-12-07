@@ -48,10 +48,10 @@ export function getPhysicalPrice(plan: string, bookId?: string, defaultPrice?: n
     defaultPrice !== undefined && defaultPrice > 0
       ? defaultPrice
       : bookId === "3"
-      ? 649
-      : bookId === "5"
-      ? 599
-      : 649;
+        ? 649
+        : bookId === "5"
+          ? 599
+          : 649;
   if (plan === "caselet") return 99;
   if (plan === "book_caselet") return basePrice + 90;
   return basePrice;
@@ -69,6 +69,9 @@ export function getSoftCopyPrice(plan: string, bookId?: string, defaultDigitalPr
     else if (bookId === "4") basePrice = 269;
     else if (bookId === "12") basePrice = 200;
     else if (bookId === "13") basePrice = 299;
+    else if (bookId === "14") basePrice = 249;
+    else if (bookId === "15") basePrice = 229;
+    else if (bookId === "16") basePrice = 349;
     else basePrice = 299;
   }
   if (plan === "caselet") return bookId === "6" ? 60 : 49;
@@ -493,7 +496,7 @@ The textbook thoroughly covers regression models, decision trees, neural network
   },
   {
     id: "12",
-    doiSuffix: "lp.book.012",
+    doiSuffix: "lp.book.010",
     slug: "c-programming-in-24-days",
     shortSlug: "c-programming",
     title: "C PROGRAMMING In 24 Days",
@@ -559,7 +562,7 @@ The textbook thoroughly covers regression models, decision trees, neural network
   },
   {
     id: "13",
-    doiSuffix: "lp.book.013",
+    doiSuffix: "lp.book.011",
     slug: "data-analytics-for-business-concepts-methods-visualization-and-ai-driven-decision-making",
     shortSlug: "data-analytics",
     title: "Data Analytics for Business: Concepts, Methods, Visualization, and AI-Driven Decision Making",
@@ -620,6 +623,161 @@ The textbook thoroughly covers regression models, decision trees, neural network
       "Chapter 19: Big Data Analytics",
       "Chapter 20: Artificial Intelligence in Data Analytics",
       "Chapter 21: Generative AI For Data Analytics"
+    ]
+  },
+  {
+    id: "14",
+    doiSuffix: "lp.book.012",
+    slug: "parallel-and-distributed-computing",
+    shortSlug: "parallel-distributed-computing",
+    title: "Parallel and Distributed Computing",
+    authors: "Dr. Sunil Babu Melingi",
+    domain: "Computer Science & Engineering / Parallel & Distributed Computing",
+    isbn: "978-81-180403-6-1",
+    isbnDigital: "N/A",
+    pages: 255,
+    price: 499,
+    digitalPrice: 249,
+    code: "PD",
+    pdfFileName: "pdc.pdf",
+    coverImg: "/portal_coverpages/pdc.jpeg",
+    previewPdfUrl: "/published_books/previews/pdc.pdf",
+    publishedDate: "December 2026",
+    tag: "New Release",
+    stockStatus: "in-stock",
+    rentalEnabled: true,
+    hasCaselet: false,
+    description:
+      "This textbook provides a comprehensive and practical introduction to parallel and distributed computing, covering parallel architectures, memory coherence, algorithm design, distributed system models, consistency and consensus, modern programming frameworks (POSIX Threads, OpenMP, CUDA, MPI, Apache Hadoop, Apache Spark), Linux PC cluster engineering, and parallel computing for Artificial Intelligence.",
+    longDescription:
+      "Parallel and Distributed Computing: Architectures, Algorithms, Systems, Programming Frameworks and Parallel Artificial Intelligence is a comprehensive, classroom-ready textbook authored by Dr. Sunil Babu Melingi. Designed for senior undergraduate and postgraduate students, practising engineers, and research scholars in Computer Science, Information Technology, and Electronics and Communication Engineering, this book bridges theoretical rigour with real-world systems programming.\n\nDivided across six structured chapters, the book progresses from parallel architectures, cache coherence, and parallel algorithm design to distributed systems, middleware, communication, coordination, consistency, and consensus. It features complete tested programs with line-by-line explanations in POSIX Threads, OpenMP, CUDA, MPI, Apache Hadoop, and Apache Spark, alongside hands-on Linux PC cluster laboratory experiments and parallel computing architectures for modern Artificial Intelligence.",
+    keywords: [
+      "Parallel and Distributed Computing",
+      "Parallel and Distributed Computing book",
+      "Parallel and Distributed Computing textbook",
+      "Dr. Sunil Babu Melingi",
+      "Sunil Babu Melingi",
+      "Parallel Computing Architectures",
+      "Distributed Systems textbook",
+      "OpenMP CUDA MPI Hadoop Spark book",
+      "Parallel Computing for Artificial Intelligence",
+      "978-81-180403-6-1",
+      "Buy Parallel and Distributed Computing book online India",
+      "Lurnexa Parallel and Distributed Computing textbook"
+    ],
+    tableOfContents: [
+      "Chapter 1: Foundations of Parallel Computing and Parallel Architectures",
+      "Chapter 2: Parallel Algorithm Design Principles and Programming",
+      "Chapter 3: Introduction to Distributed Systems",
+      "Chapter 4: Distributed Computing and Communication Design Principles",
+      "Chapter 5: Parallel and Distributed Programming Frameworks",
+      "Chapter 6: Cluster Laboratory Practice and Parallel Computing for Artificial Intelligence"
+    ]
+  },
+  {
+    id: "15",
+    doiSuffix: "lp.book.013",
+    slug: "fundamental-of-power-bi",
+    shortSlug: "power-bi",
+    title: "Fundamental of Power BI",
+    authors: "Dr. P. Guru Prasad, Dr. Krishna Babu Sambaru, Manikanta Brahma Teja Juthuga",
+    domain: "Business Intelligence & Data Analytics / Data Visualization",
+    isbn: "978-81-180403-7-8",
+    isbnDigital: "N/A",
+    pages: 174,
+    price: 459,
+    digitalPrice: 229,
+    code: "PB",
+    pdfFileName: "fpb.pdf",
+    coverImg: "/portal_coverpages/fpb.jpeg",
+    previewPdfUrl: "/published_books/previews/fpb.pdf",
+    publishedDate: "December 2026",
+    tag: "New Release",
+    stockStatus: "in-stock",
+    rentalEnabled: true,
+    hasCaselet: false,
+    description:
+      "This practical textbook provides a step-by-step guide to Microsoft Power BI, covering installation, importing diverse data sources (Excel, CSV, TXT, PDF, XML, JSON, Web, OData, SQL), data bonding and modelling, DAX fundamentals, Power Query data cleaning and combining, advanced visualizations, and interactive business dashboard creation.",
+    longDescription:
+      "Fundamental of Power BI: A Practical Guide to Data Analysis and Visualisation is a hands-on textbook authored by Dr. P. Guru Prasad, Dr. Krishna Babu Sambaru, and Manikanta Brahma Teja Juthuga. Designed for students, beginners, management learners, and aspiring data analysts, this book bridges theoretical business intelligence concepts with real-world reporting and visual analytics.\n\nStructured across 12 comprehensive topics, the book guides readers from installing Power BI Desktop and connecting heterogeneous files and databases to building relational data models, transforming and cleaning datasets in Power Query, crafting standard and AI-powered advanced charts (slicers, maps, key influencers, decomposition trees), and assembling executive dashboards for data-driven decision making.",
+    keywords: [
+      "Fundamental of Power BI",
+      "Power BI book",
+      "Microsoft Power BI textbook",
+      "Data Visualization Power BI",
+      "Power Query and DAX book",
+      "Dr. P. Guru Prasad",
+      "Dr. Krishna Babu Sambaru",
+      "Manikanta Brahma Teja Juthuga",
+      "Business Intelligence textbook India",
+      "978-81-180403-7-8",
+      "Buy Power BI book online India",
+      "Lurnexa Power BI textbook"
+    ],
+    tableOfContents: [
+      "Topic 1: Installation of Power BI",
+      "Topic 2: Uploading Files to Power BI (TXT, CSV, Excel & PDF)",
+      "Topic 3: Uploading Files to Power BI (XML, JSON, Web & Databases)",
+      "Topic 4: Data Bonding",
+      "Topic 5: Data Visualization",
+      "Topic 6: Charts",
+      "Topic 7: Data Charts",
+      "Topic 8: Advanced Charts",
+      "Topic 9: Power Query",
+      "Topic 10: Data Cleaning",
+      "Topic 11: Data Combining",
+      "Topic 12: Dashboard Creation"
+    ]
+  },
+  {
+    id: "16",
+    doiSuffix: "lp.book.014",
+    slug: "prompt-engineering-for-phd-research",
+    shortSlug: "prompt-engineering",
+    title: "Prompt Engineering for PhD Research",
+    authors: "Dr. J. Somasekar, Dr. Doris Ifeoma Ogueri, Dr. Thachakorn Komol, Dr. Chibueze Callistus Duru",
+    domain: "Artificial Intelligence & Research Methodology / Doctoral & Academic Research",
+    isbn: "978-81-180403-8-5",
+    isbnDigital: "N/A",
+    pages: 197,
+    price: 699,
+    digitalPrice: 349,
+    code: "PE",
+    pdfFileName: "pe.pdf",
+    coverImg: "/portal_coverpages/pe.jpeg",
+    previewPdfUrl: "/published_books/previews/pe.pdf",
+    publishedDate: "December 2026",
+    tag: "New Release",
+    stockStatus: "in-stock",
+    rentalEnabled: true,
+    hasCaselet: false,
+    description:
+      "This practical guide bridges traditional doctoral research methodology with modern AI-assisted scholarship. It equips PhD scholars, postgraduate researchers, and supervisors with systematic prompt engineering frameworks for literature discovery, gap identification, research design, statistical and qualitative data analysis, thesis and journal paper writing, peer-review simulation, and ethical, hallucination-resistant AI workflows.",
+    longDescription:
+      "Prompt Engineering for PhD Research: A Practical Guide to AI-Assisted Research, Writing, Analysis, and Publication is an authoritative guide authored by Dr. J. Somasekar, Dr. Doris Ifeoma Ogueri, Dr. Thachakorn Komol, and Dr. Chibueze Callistus Duru. Built on the core principle that AI assists rather than replaces the scholar's critical judgment, this book treats prompt engineering as a rigorous methodological craft.\n\nSpanning seven in-depth chapters, 13 real-world doctoral case studies, and ten comprehensive appendices of ready-to-adapt prompt libraries, checklists, ethics protocols, and templates, the book guides researchers across the entire PhD lifecycle—from problem formulation, PRISMA-aligned literature synthesis, and Python/R analysis support to manuscript preparation, reviewer rebuttal drafting, and viva defense readiness.",
+    keywords: [
+      "Prompt Engineering for PhD Research",
+      "Prompt Engineering book",
+      "AI for PhD Research",
+      "Generative AI Academic Writing",
+      "AI Assisted Literature Review",
+      "Dr. J. Somasekar",
+      "Dr. Doris Ifeoma Ogueri",
+      "Dr. Thachakorn Komol",
+      "Dr. Chibueze Callistus Duru",
+      "978-81-180403-8-5",
+      "Buy Prompt Engineering book online India",
+      "Lurnexa Prompt Engineering textbook"
+    ],
+    tableOfContents: [
+      "Chapter 1: Foundations of Prompt Engineering for PhD Research",
+      "Chapter 2: Prompt Engineering for Literature Review and Research Discovery",
+      "Chapter 3: Prompt Engineering for Research Problem, Questions, Objectives, and Hypotheses",
+      "Chapter 4: Prompt Engineering for Research Methodology, Data, and Analysis",
+      "Chapter 5: Prompt Engineering for PhD Thesis and Research Paper Writing",
+      "Chapter 6: Advanced Prompt Engineering for PhD Research",
+      "Chapter 7: Building an AI-Powered PhD Research Workflow",
+      "Appendices A–J: PhD Prompt Libraries, Checklists, Ethics Guidelines, Templates & AI Tool Selection Guide"
     ]
   }
 ];

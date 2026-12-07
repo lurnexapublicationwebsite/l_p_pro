@@ -47,7 +47,7 @@ export default function PublishedBooks() {
                   <div className="relative h-full aspect-[1/1.4] shadow-[0_10px_20px_-5px_rgba(0,0,0,0.15)] rounded-r overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]">
                     <img 
                       src={bookItem.coverImg}
-                      className="w-full h-full object-contain bg-slate-900/5"
+                      className="w-full h-full object-fill"
                       alt={bookItem.title}
                     />
                     {/* Spine overlay effect */}
