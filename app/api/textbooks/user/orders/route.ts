@@ -13,7 +13,12 @@ const PORTAL_BOOKS: Record<string, { title: string; coverImg: string; author: st
   "9": { title: "NOSQL DATABASES USING MONGODB", coverImg: "/portal_coverpages/nosql.jpeg", author: "Dr. Sujeet S. Jagtap" },
   "4": { title: "ENTREPRENEURSHIP DEVELOPMENT: CONCEPTS TO CREATION", coverImg: "/portal_coverpages/entrepreneurship.jpeg", author: "Dr. V Padmaja, Dr. C Udaya Kumar, Dr. Archan Mitra" },
   "10": { title: "DEEP LEARNING AND NEURAL NETWORK ARCHITECTURES: THEORY TO PRACTICE", coverImg: "/portal_coverpages/ai.jpeg", author: "Lurnexa Academic Press" },
-  "11": { title: "CLOUD COMPUTING AND MODERN DEVOPS ENGINEERING", coverImg: "/portal_coverpages/data_streaming.jpeg", author: "Lurnexa Academic Press" }
+  "11": { title: "CLOUD COMPUTING AND MODERN DEVOPS ENGINEERING", coverImg: "/portal_coverpages/data_streaming.jpeg", author: "Lurnexa Academic Press" },
+  "12": { title: "C PROGRAMMING IN 24 DAYS", coverImg: "/portal_coverpages/CPROGRAMMING.jpeg", author: "Dr. M. Sayeekumar, Dr. C. Poongodi" },
+  "13": { title: "DATA ANALYTICS FOR BUSINESS: CONCEPTS, METHODS, VISUALIZATION, AND AI-DRIVEN DECISION MAKING", coverImg: "/portal_coverpages/data_analytics.jpeg", author: "Dr Chinmaya Kumar Swain, Dr Abhilash Ponnam, Dr Guru Prasad, Mr Tulasi Ram" },
+  "14": { title: "PARALLEL AND DISTRIBUTED COMPUTING", coverImg: "/portal_coverpages/pdc.jpeg", author: "Dr. Sunil Babu Melingi" },
+  "15": { title: "FUNDAMENTAL OF POWER BI", coverImg: "/portal_coverpages/fpb.jpeg", author: "Dr. P. Guru Prasad, Dr. Krishna Babu Sambaru, Manikanta Brahma Teja Juthuga" },
+  "16": { title: "PROMPT ENGINEERING FOR PHD RESEARCH", coverImg: "/portal_coverpages/pe.jpeg", author: "Dr. J. Somasekar, Dr. Doris Ifeoma Ogueri, Dr. Thachakorn Komol, Dr. Chibueze Callistus Duru" }
 };
 
 export async function GET(req: Request) {

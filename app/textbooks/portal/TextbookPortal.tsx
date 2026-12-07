@@ -172,8 +172,20 @@ const getQuizTotalMarks = (quiz: TextbookQuiz | null | undefined): number => {
 };
 
 const getSoftCopyPrice = (plan: string, bookId?: string): number => {
-  if (bookId === "8" || bookId === "9") {
+  if (bookId === "8" || bookId === "9" || bookId === "13") {
     return 299;
+  }
+  if (bookId === "14") {
+    return 249;
+  }
+  if (bookId === "15") {
+    return 229;
+  }
+  if (bookId === "16") {
+    return 349;
+  }
+  if (bookId === "12") {
+    return 200;
   }
   if (bookId === "4") {
     return 269;
@@ -236,7 +248,7 @@ const SOFTCOPY_PLANS = ["book_only", "book_caselet"];
 
 const isPlanAllowedForBook = (planKey: string, bookId?: string): boolean => {
   if (PORTAL_PLAN_KEYS.includes(planKey)) return false;
-  if (["1", "2", "6", "7", "8", "9"].includes(bookId || "")) {
+  if (["1", "2", "6", "7", "8", "9", "12", "13", "14", "15", "16"].includes(bookId || "")) {
     const caseletPlans = ["caselet", "book_caselet"];
     if (caseletPlans.includes(planKey)) return false;
   }
@@ -270,7 +282,10 @@ const PORTAL_PUBLISHED_BOOKS = [
   { id: "9", title: "NOSQL DATABASES USING MONGODB", pdfFileName: "nosql.pdf", coverImg: "/portal_coverpages/nosql.jpeg", author: "Dr. Sujeet S. Jagtap", price: 299 },
   { id: "4", title: "ENTREPRENEURSHIP DEVELOPMENT: CONCEPTS TO CREATION", pdfFileName: "entrepreneurship.pdf", coverImg: "/portal_coverpages/entrepreneurship.jpeg", author: "Dr. V Padmaja, Dr. C Udaya Kumar, Dr. Archan Mitra", price: 549 },
   { id: "12", title: "C PROGRAMMING IN 24 DAYS: A FOUNDATIONAL TEXTBOOK FOR BEGINNERS", pdfFileName: "CPROGRAMMING.pdf", coverImg: "/portal_coverpages/CPROGRAMMING.jpeg", author: "Dr. M. Sayeekumar, Dr. C. Poongodi", price: 350 },
-  { id: "13", title: "DATA ANALYTICS FOR BUSINESS: CONCEPTS, METHODS, VISUALIZATION, AND AI-DRIVEN DECISION MAKING", pdfFileName: "data-analytics.pdf", coverImg: "/portal_coverpages/data_analytics.jpeg", author: "Dr Chinmaya Kumar Swain, Dr Abhilash Ponnam, Dr Guru Prasad, Mr Tulasi Ram", price: 599 }
+  { id: "13", title: "DATA ANALYTICS FOR BUSINESS: CONCEPTS, METHODS, VISUALIZATION, AND AI-DRIVEN DECISION MAKING", pdfFileName: "data-analytics.pdf", coverImg: "/portal_coverpages/data_analytics.jpeg", author: "Dr Chinmaya Kumar Swain, Dr Abhilash Ponnam, Dr Guru Prasad, Mr Tulasi Ram", price: 599 },
+  { id: "14", title: "PARALLEL AND DISTRIBUTED COMPUTING", pdfFileName: "pdc.pdf", coverImg: "/portal_coverpages/pdc.jpeg", author: "Dr. Sunil Babu Melingi", price: 499 },
+  { id: "15", title: "FUNDAMENTAL OF POWER BI", pdfFileName: "fpb.pdf", coverImg: "/portal_coverpages/fpb.jpeg", author: "Dr. P. Guru Prasad, Dr. Krishna Babu Sambaru, Manikanta Brahma Teja Juthuga", price: 459 },
+  { id: "16", title: "PROMPT ENGINEERING FOR PHD RESEARCH", pdfFileName: "pe.pdf", coverImg: "/portal_coverpages/pe.jpeg", author: "Dr. J. Somasekar, Dr. Doris Ifeoma Ogueri, Dr. Thachakorn Komol, Dr. Chibueze Callistus Duru", price: 699 }
 ];
 
 interface Caselet {

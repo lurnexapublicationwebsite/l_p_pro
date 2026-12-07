@@ -125,7 +125,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks }: Bo
             <img
               src={book.coverImg}
               alt={`${book.title} cover`}
-              className="w-full h-full object-contain rounded-2xl bg-slate-900/5"
+              className="w-full h-full object-fill rounded-2xl"
             />
             <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/25 via-black/10 to-transparent" />
           </div>

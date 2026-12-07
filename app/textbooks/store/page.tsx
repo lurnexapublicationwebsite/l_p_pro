@@ -210,6 +210,57 @@ const PUBLISHED_BOOKS: TextbookDetails[] = [
     previewPdfUrl: "/published_books/previews/data-analytics.pdf",
     tag: "Featured",
     stockStatus: "in-stock"
+  },
+  {
+    id: "14",
+    title: "Parallel and Distributed Computing",
+    code: "PD",
+    description: "This textbook provides a comprehensive and practical introduction to parallel and distributed computing, covering parallel architectures, memory coherence, algorithm design, distributed system models, consistency and consensus, modern programming frameworks (POSIX Threads, OpenMP, CUDA, MPI, Apache Hadoop, Apache Spark), Linux PC cluster engineering, and parallel computing for Artificial Intelligence.",
+    price: 499,
+    digitalPrice: 249,
+    authors: "Dr. Sunil Babu Melingi",
+    pages: 255,
+    isbn: "978-81-180403-6-1",
+    isbnDigital: "N/A",
+    pdfFileName: "pdc.pdf",
+    coverImg: "/portal_coverpages/pdc.jpeg",
+    previewPdfUrl: "/published_books/previews/pdc.pdf",
+    tag: "New Release",
+    stockStatus: "in-stock"
+  },
+  {
+    id: "15",
+    title: "Fundamental of Power BI",
+    code: "PB",
+    description: "This practical textbook provides a step-by-step guide to Microsoft Power BI, covering installation, importing diverse data sources (Excel, CSV, TXT, PDF, XML, JSON, Web, OData, SQL), data bonding and modelling, DAX fundamentals, Power Query data cleaning and combining, advanced visualizations, and interactive business dashboard creation.",
+    price: 459,
+    digitalPrice: 229,
+    authors: "Dr. P. Guru Prasad, Dr. Krishna Babu Sambaru, Manikanta Brahma Teja Juthuga",
+    pages: 174,
+    isbn: "978-81-180403-7-8",
+    isbnDigital: "N/A",
+    pdfFileName: "fpb.pdf",
+    coverImg: "/portal_coverpages/fpb.jpeg",
+    previewPdfUrl: "/published_books/previews/fpb.pdf",
+    tag: "New Release",
+    stockStatus: "in-stock"
+  },
+  {
+    id: "16",
+    title: "Prompt Engineering for PhD Research",
+    code: "PE",
+    description: "This practical guide bridges traditional doctoral research methodology with modern AI-assisted scholarship. It equips PhD scholars, postgraduate researchers, and supervisors with systematic prompt engineering frameworks for literature discovery, gap identification, research design, statistical and qualitative data analysis, thesis and journal paper writing, peer-review simulation, and ethical, hallucination-resistant AI workflows.",
+    price: 699,
+    digitalPrice: 349,
+    authors: "Dr. J. Somasekar, Dr. Doris Ifeoma Ogueri, Dr. Thachakorn Komol, Dr. Chibueze Callistus Duru",
+    pages: 197,
+    isbn: "978-81-180403-8-5",
+    isbnDigital: "N/A",
+    pdfFileName: "pe.pdf",
+    coverImg: "/portal_coverpages/pe.jpeg",
+    previewPdfUrl: "/published_books/previews/pe.pdf",
+    tag: "New Release",
+    stockStatus: "in-stock"
   }
 ];
 
@@ -235,6 +286,9 @@ const resolveBookCover = (book: TextbookDetails): string => {
   if (book.id === "4") return "/portal_coverpages/entrepreneurship.jpeg";
   if (book.id === "12") return "/portal_coverpages/CPROGRAMMING.jpeg";
   if (book.id === "13") return "/portal_coverpages/data_analytics.jpeg";
+  if (book.id === "14") return "/portal_coverpages/pdc.jpeg";
+  if (book.id === "15") return "/portal_coverpages/fpb.jpeg";
+  if (book.id === "16") return "/portal_coverpages/pe.jpeg";
   return "/portal_coverpages/minerals.jpeg";
 };
 
@@ -301,6 +355,18 @@ const getSoftCopyPrice = (plan: string, bookId?: string, bookObj?: TextbookDetai
   if (bookId === "13") {
     if (plan === "book_only") return 299;
     return 299;
+  }
+  if (bookId === "14") {
+    if (plan === "book_only") return 249;
+    return 249;
+  }
+  if (bookId === "15") {
+    if (plan === "book_only") return 229;
+    return 229;
+  }
+  if (bookId === "16") {
+    if (plan === "book_only") return 349;
+    return 349;
   }
   if (bookId === "6") {
     const baseSoft = bookObj?.digitalPrice ? Number(bookObj.digitalPrice) : 199;
@@ -803,7 +869,7 @@ export default function BookstorePage() {
                       <div className="relative h-full aspect-[1/1.4] shadow-[0_10px_20px_-5px_rgba(0,0,0,0.15)] rounded-r overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]">
                         <img
                           src={coverImg}
-                          className="w-full h-full object-contain bg-slate-900/5"
+                          className="w-full h-full object-fill"
                           alt={bookItem.title}
                         />
                         <div className="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-black/20 via-black/5 to-transparent" />

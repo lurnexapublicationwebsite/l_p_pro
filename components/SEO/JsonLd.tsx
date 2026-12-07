@@ -301,7 +301,7 @@ export default function JsonLd() {
       },
       'mainEntity': {
         '@type': 'ItemList',
-        'numberOfItems': 9,
+        'numberOfItems': 14,
         'itemListElement': [
           {
             '@type': 'ListItem',
@@ -365,6 +365,41 @@ export default function JsonLd() {
             'name': 'ENTREPRENEURSHIP DEVELOPMENT: CONCEPTS TO CREATION',
             'url': 'https://lurnexa.in/textbooks/entrepreneurship/',
             'image': 'https://lurnexa.in/portal_coverpages/entrepreneurship.jpeg',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 10,
+            'name': 'C PROGRAMMING In 24 Days',
+            'url': 'https://lurnexa.in/textbooks/c-programming/',
+            'image': 'https://lurnexa.in/portal_coverpages/CPROGRAMMING.jpeg',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 11,
+            'name': 'Data Analytics for Business: Concepts, Methods, Visualization, and AI-Driven Decision Making',
+            'url': 'https://lurnexa.in/textbooks/data-analytics/',
+            'image': 'https://lurnexa.in/portal_coverpages/data_analytics.jpeg',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 12,
+            'name': 'Parallel and Distributed Computing',
+            'url': 'https://lurnexa.in/textbooks/parallel-and-distributed-computing/',
+            'image': 'https://lurnexa.in/portal_coverpages/pdc.jpeg',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 13,
+            'name': 'Fundamental of Power BI',
+            'url': 'https://lurnexa.in/textbooks/fundamental-of-power-bi/',
+            'image': 'https://lurnexa.in/portal_coverpages/fpb.jpeg',
+          },
+          {
+            '@type': 'ListItem',
+            'position': 14,
+            'name': 'Prompt Engineering for PhD Research',
+            'url': 'https://lurnexa.in/textbooks/prompt-engineering-for-phd-research/',
+            'image': 'https://lurnexa.in/portal_coverpages/pe.jpeg',
           },
         ],
       },
