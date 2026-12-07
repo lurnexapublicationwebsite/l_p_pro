@@ -3,13 +3,14 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import NavigationPage from "@/components/Home/nav/page";
 import { safeClearClipboard, copyToClipboard } from "@/lib/utils";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+const inter = localFont({
+  src: "../../fonts/InterVariable-latin.woff2",
+  weight: "100 900",
+  display: "swap",
 });
 import FooterSection from "@/components/Home/FooterSection";
 import RentalBadge from "@/components/Textbooks/RentalBadge";
