@@ -833,6 +833,7 @@ export function getAllBooks(): Book[] {
         title,
         slug,
         shortSlug,
+        doiSuffix: existing?.doiSuffix || overrideBook.doiSuffix,
       } as Book);
     }
   }
