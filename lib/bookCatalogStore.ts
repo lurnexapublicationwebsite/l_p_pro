@@ -155,6 +155,7 @@ export function normalizeFullBook(input: Partial<Book>, fallback?: Book): Book {
     pdfFileName,
     coverImg: (input.coverImg ?? base.coverImg).trim(),
     publishedDate: (input.publishedDate ?? base.publishedDate).trim(),
+    doiSuffix: fallback?.doiSuffix || input.doiSuffix || base.doiSuffix,
     description: (input.description ?? base.description).trim(),
     longDescription: (input.longDescription ?? input.description ?? base.longDescription ?? base.description).trim(),
     tag: input.tag !== undefined ? input.tag : base.tag,

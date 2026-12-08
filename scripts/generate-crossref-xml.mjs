@@ -18,8 +18,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(__dirname, '../crossref-deposits');
 
 const prefixArg = process.argv.indexOf('--prefix');
-const prefix = prefixArg !== -1 ? process.argv[prefixArg + 1] : DOI_PREFIX;
-if (!prefix || !/^10\.\d{4,9}$/.test(prefix)) {
+const prefix = prefixArg !== -1 ? process.argv[prefixArg + 1] : DOI_PREFIX;if (!prefix || !/^10\.\d{4,9}$/.test(prefix)) {
   console.error('Missing or invalid DOI prefix. Run: npm run crossref:xml -- --prefix 10.xxxxx');
   process.exit(1);
 }
@@ -218,7 +217,11 @@ function bookXml(book) {
 
 function writeBooks() {
   console.log('\nBooks');
+  // --books 14,15,16 writes only those book ids to crossref-deposits/books-14-15-16.xml
+  const booksArg = process.argv.indexOf('--books');
+  const onlyIds = booksArg !== -1 ? process.argv[booksArg + 1].split(',').map((s) => s.trim()) : null;
   const books = PUBLISHED_BOOKS_DATA.filter((book) => {
+    if (onlyIds && !onlyIds.includes(String(book.id))) return false;
     if (!book.doiSuffix) return false;
     if (!parsePublishedDate(book.publishedDate)) {
       warnings.push(`Book ${book.id}: publishedDate "${book.publishedDate}" not understood - skipped.`);
@@ -226,14 +229,15 @@ function writeBooks() {
     }
     return true;
   });
+  const name = onlyIds ? `books-${onlyIds.join('-')}` : 'books';
   const body = books.map(bookXml).join('\n');
-  fs.writeFileSync(path.join(outDir, 'books.xml'), batchXml(`books-${timestamp}`, body));
-  console.log(`  -> crossref-deposits/books.xml (${books.length} book(s))`);
+  fs.writeFileSync(path.join(outDir, `${name}.xml`), batchXml(`${name}-${timestamp}`, body));
+  console.log(`  -> crossref-deposits/${name}.xml (${books.length} book(s))`);
 }
 
 fs.mkdirSync(outDir, { recursive: true });
 console.log(`DOI prefix: ${prefix}`);
-writeArticles();
+if (process.argv.indexOf('--books') === -1) writeArticles();
 writeBooks();
 
 if (warnings.length) {
